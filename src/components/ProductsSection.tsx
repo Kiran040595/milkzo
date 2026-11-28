@@ -17,7 +17,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
     'fresh-milk': { label: 'Bestseller', bg: 'bg-emerald-500', text: 'text-white' },
     'fresh-paneer': { label: 'Farm Fresh', bg: 'bg-[#0276FD]', text: 'text-white' },
     'curd': { label: 'Probiotic Rich', bg: 'bg-purple-600', text: 'text-white' },
-    'ghee': { label: '100% Desi Cow', bg: 'bg-amber-500', text: 'text-white' },
+    'ghee': { label: '100% Pure Bilona', bg: 'bg-amber-500', text: 'text-white' },
   };
 
   return (
@@ -161,7 +161,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           <div className="hidden sm:block text-slate-300">•</div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span className="text-xs font-bold text-slate-700">Delivered Cold Before 7:00 AM Daily</span>
+            <span className="text-xs font-bold text-slate-700">Delivered Cold Before 8:00 AM Daily</span>
           </div>
         </div>
       </div>

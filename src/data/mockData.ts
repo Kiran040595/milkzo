@@ -34,7 +34,7 @@ export const products: Product[] = [
     name: 'Fresh Paneer',
     category: 'paneer',
     shortDesc: 'Soft, fresh and full of protein.',
-    fullDesc: 'Crafted traditionally by curdling pure unadulterated cow & buffalo milk with organic lemon extracts. Velvety soft texture, high moisture retention, and rich in natural casein protein.',
+    fullDesc: 'Crafted traditionally by curdling pure unadulterated farm-fresh milk with organic lemon extracts. Velvety soft texture, high moisture retention, and rich in natural casein protein.',
     image: '/images/product-paneer.jpg',
     price: 95,
     originalPrice: 110,
@@ -90,7 +90,7 @@ export const products: Product[] = [
     name: 'Ghee',
     category: 'ghee',
     shortDesc: 'Pure, nutritious and full of natural goodness.',
-    fullDesc: 'Prepared using traditional bilona churning of curd fermented from farm fresh cow milk. Golden granules, rich aromatic scent, and loaded with fat-soluble vitamins A, D, E, and K.',
+    fullDesc: 'Prepared using traditional bilona churning of curd fermented from farm-fresh milk. Golden granules, rich aromatic scent, and loaded with fat-soluble vitamins A, D, E, and K.',
     image: '/images/product-ghee.jpg',
     price: 380,
     originalPrice: 420,
@@ -149,7 +149,7 @@ export const processSteps: ProcessStep[] = [
   {
     id: 6,
     title: 'To Your Homes',
-    subtitle: 'Fresh at your doorstep before 7:00 AM every morning',
+    subtitle: 'Fresh at your doorstep before 8:00 AM every morning',
     iconName: 'home',
   },
 ];

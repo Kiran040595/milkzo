@@ -43,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
                 Real Goodness.
               </h1>
               <p className="text-2xl lg:text-[26px] xl:text-[30px] font-bold text-[#0A1E3F] tracking-tight leading-[1.2]">
-                Direct from our Farmers to Your Family.
+                Direct from our Trusted Farmers to Your Family.
               </p>
             </div>
 
@@ -70,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span>Next Delivery: Tomorrow by 7:00 AM</span>
+                <span>Next Delivery: Tomorrow by 8:00 AM</span>
               </div>
             </div>
           </div>
@@ -108,7 +108,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
                 Real Goodness.
               </h1>
               <p className="text-xl sm:text-2xl font-bold text-[#0A1E3F] tracking-tight leading-snug">
-                Direct from our Farmers to Your Family.
+                Direct from our Trusted Farmers to Your Family.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span>Next Delivery: Tomorrow 7:00 AM</span>
+                <span>Next Delivery: Tomorrow 8:00 AM</span>
               </div>
             </div>
           </div>

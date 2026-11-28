@@ -185,7 +185,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <span className="font-semibold text-slate-800">₹{subtotal}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Delivery (Morning 5:30 - 7:00 AM)</span>
+                  <span>Delivery (Morning 5:30 - 8:00 AM)</span>
                   <span className="font-semibold">
                     {deliveryFee === 0 ? (
                       <span className="text-green-600 font-bold">FREE</span>

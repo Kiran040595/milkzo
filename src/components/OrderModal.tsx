@@ -43,7 +43,7 @@ const OrderModalContent: React.FC<{
     city: 'Bengaluru',
     pincode: '',
     plan: 'daily', // 'daily', 'alternate', 'onetime'
-    slot: 'early', // 'early' (5:30 - 7:00 AM) or 'morning' (7:00 - 8:30 AM)
+    slot: 'early', // 'early' (5:30 - 8:00 AM) or 'morning' (8:00 - 9:30 AM)
     payment: 'cod', // 'cod' or 'upi'
   });
 
@@ -99,7 +99,7 @@ const OrderModalContent: React.FC<{
                   ? 'Your morning freshness is scheduled!'
                   : trialOrder
                   ? `Delivering ${trialOrder.quantityPerDay} daily starting from ${trialOrder.startDate}`
-                  : '100% pure dairy from Indian farmers delivered by 7 AM'}
+                  : '100% pure dairy from Indian farmers delivered by 8 AM'}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ const OrderModalContent: React.FC<{
               <div className="flex justify-between text-slate-700">
                 <span className="font-semibold text-slate-500">Delivery Starting:</span>
                 <span className="font-bold text-[#0A1E3F]">
-                  {trialOrder ? trialOrder.startDate : 'Tomorrow'} (5:30 AM - 7:00 AM)
+                  {trialOrder ? trialOrder.startDate : 'Tomorrow'} (5:30 AM - 8:00 AM)
                 </span>
               </div>
               {trialOrder?.bonusItem && (
@@ -253,7 +253,7 @@ const OrderModalContent: React.FC<{
                   }`}
                 >
                   <Clock className="w-4 h-4 text-[#0276FD] shrink-0" />
-                  <span className="text-left">5:30 AM - 7:00 AM (Recommended)</span>
+                  <span className="text-left">5:30 AM - 8:00 AM (Recommended)</span>
                 </button>
                 <button
                   type="button"
@@ -265,7 +265,7 @@ const OrderModalContent: React.FC<{
                   }`}
                 >
                   <Clock className="w-4 h-4 text-[#0276FD] shrink-0" />
-                  <span className="text-left">7:00 AM - 8:30 AM</span>
+                  <span className="text-left">8:00 AM - 9:30 AM</span>
                 </button>
               </div>
             </div>

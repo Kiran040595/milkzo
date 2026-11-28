@@ -49,3 +49,29 @@
 .soft-card-shadow-hover:hover {
   box-shadow: 0 20px 40px -10px rgba(2, 118, 253, 0.12), 0 8px 16px -4px rgba(10, 30, 63, 0.06);
 }
+
+@keyframes side-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  35%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes gentle-nudge {
+  0%, 100% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+.animate-side-shimmer {
+  animation: side-shimmer 2.8s ease-in-out infinite;
+}
+
+.animate-gentle-nudge {
+  animation: gentle-nudge 2.4s ease-in-out infinite;
+}

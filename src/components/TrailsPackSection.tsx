@@ -80,17 +80,17 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
   // Pricing matrix
   const pricing = {
     cow: {
-      name: 'Farm Fresh Cow Milk',
+      name: 'Farm Fresh Milk',
       '500ml': { 5: { price: 179, original: 210 }, 7: { price: 239, original: 294 } },
       '1L': { 5: { price: 339, original: 390 }, 7: { price: 459, original: 540 } },
     },
     buffalo: {
-      name: 'Pure Thick Buffalo Milk',
+      name: 'Pure Thick Cream Milk',
       '500ml': { 5: { price: 199, original: 235 }, 7: { price: 269, original: 329 } },
       '1L': { 5: { price: 379, original: 440 }, 7: { price: 519, original: 610 } },
     },
     a2: {
-      name: 'Indigenous A2 Gir Cow Milk',
+      name: 'Indigenous A2 Milk',
       '500ml': { 5: { price: 249, original: 290 }, 7: { price: 339, original: 405 } },
       '1L': { 5: { price: 479, original: 560 }, 7: { price: 649, original: 770 } },
     },
@@ -144,7 +144,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 font-medium">
             Test the pure, untoned taste of raw morning milk before making a long-term commitment.
-            Delivered straight to your doorstep before 7:00 AM.
+            Delivered straight to your doorstep before 8:00 AM.
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
             <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-300">
               <div className="flex items-center justify-center gap-1.5">
                 <Sun className="w-4 h-4 text-amber-400" />
-                <span>Delivered by 7 AM</span>
+                <span>Delivered by 8 AM</span>
               </div>
               <div className="flex items-center justify-center gap-1.5">
                 <Milk className="w-4 h-4 text-blue-300" />
@@ -302,7 +302,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>5 consecutive morning deliveries before 7:00 AM</span>
+                    <span>5 consecutive morning deliveries before 8:00 AM</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -372,7 +372,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>7 consecutive morning deliveries before 7:00 AM</span>
+                    <span>7 consecutive morning deliveries before 8:00 AM</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -413,7 +413,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                           : 'border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
-                      <span className="block text-xs font-extrabold leading-tight">Cow Milk</span>
+                      <span className="block text-xs font-extrabold leading-tight">Fresh Milk</span>
                       <span className="block text-[10px] text-slate-500 leading-tight mt-0.5">Untoned 6.5%</span>
                     </button>
 
@@ -426,7 +426,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                           : 'border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
-                      <span className="block text-xs font-extrabold leading-tight">Buffalo Milk</span>
+                      <span className="block text-xs font-extrabold leading-tight">Thick Cream</span>
                       <span className="block text-[10px] text-slate-500 leading-tight mt-0.5">Rich & Thick</span>
                     </button>
 
@@ -439,8 +439,8 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                           : 'border-slate-200 text-slate-700 hover:border-slate-300'
                       }`}
                     >
-                      <span className="block text-xs font-extrabold leading-tight">A2 Desi Cow</span>
-                      <span className="block text-[10px] text-slate-500 leading-tight mt-0.5">Gir Vedic</span>
+                      <span className="block text-xs font-extrabold leading-tight">A2 Pure Milk</span>
+                      <span className="block text-[10px] text-slate-500 leading-tight mt-0.5">Vedic Pure</span>
                     </button>
                   </div>
                 </div>
@@ -558,7 +558,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
                     </span>
                   </div>
                   <span className="text-[11px] font-bold text-blue-700 bg-white px-2.5 py-0.5 rounded-full border border-blue-200 shadow-2xs">
-                    7:00 AM Dawn Delivery
+                    8:00 AM Dawn Delivery
                   </span>
                 </div>
               </div>
@@ -598,7 +598,7 @@ export const TrailsPackSection: React.FC<TrailsPackSectionProps> = ({ onBookTria
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-100 shadow-2xs">
                 <Truck className="w-5 h-5 text-[#0276FD] shrink-0" />
                 <div>
-                  <h5 className="text-xs font-bold text-slate-800">Delivered by 7:00 AM</h5>
+                  <h5 className="text-xs font-bold text-slate-800">Delivered by 8:00 AM</h5>
                   <p className="text-[11px] text-slate-500">Chilled doorstep morning delivery</p>
                 </div>
               </div>

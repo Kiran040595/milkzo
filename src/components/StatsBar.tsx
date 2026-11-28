@@ -82,7 +82,7 @@ export const StatsBar: React.FC = () => {
       heroMetric: '0.00%',
       metricLabel: 'Adulteration Index',
       description:
-        'Single-origin, unadulterated milk directly from healthy cows & buffaloes. Zero water dilution and no synthetic additives.',
+        'Single-origin, unadulterated milk directly from healthy farm cattle. Zero water dilution and no synthetic additives.',
       colorScheme: 'text-emerald-600 bg-emerald-50 border-emerald-200/80',
       activeBorder: 'border-emerald-400 bg-emerald-50/70 shadow-[0_8px_25px_rgba(16,185,129,0.22)]',
       glowRing: 'ring-2 ring-emerald-400/30',

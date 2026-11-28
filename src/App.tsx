@@ -11,6 +11,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { AppDownloadSection } from './components/AppDownloadSection';
 import { Footer } from './components/Footer';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { FloatingSideActions } from './components/FloatingSideActions';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
 import { OrderModal } from './components/OrderModal';
@@ -259,6 +260,16 @@ export function App() {
       {/* Footer */}
       <Footer onNavigate={handleNavigate} />
 
+      {/* Floating Right-Side Quick Actions (Trail Pack, Order Now, Contact Us) */}
+      <FloatingSideActions
+        onOpenTrailsPack={() => handleNavigate('trails-pack')}
+        onOpenOrder={() => {
+          setSelectedTrialOrder(null);
+          setOrderOpen(true);
+        }}
+        onOpenContact={() => handleNavigate('contact')}
+      />
+
       {/* Mobile Sticky Bottom Navigation Bar & Cart Pill */}
       <MobileBottomNav
         cartCount={totalCartCount}
@@ -305,7 +316,7 @@ export function App() {
         onOrderSuccess={() => {
           setCartItems([]);
           setSelectedTrialOrder(null);
-          showToast('Order scheduled! Delivery will arrive by 7:00 AM.');
+          showToast('Order scheduled! Delivery will arrive by 8:00 AM.');
         }}
       />
 

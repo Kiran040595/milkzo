@@ -229,7 +229,7 @@ export const MilkComparisonSlider: React.FC = () => {
               <div className="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
                 <div className="flex items-center gap-2 text-emerald-300 font-bold text-xs sm:text-sm mb-1">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Doorstep by 7:00 AM</span>
+                  <span>Doorstep by 8:00 AM</span>
                 </div>
                 <p className="text-[11px] text-blue-100/90 leading-tight">
                   Milked at dawn, packed in insulated vans, and delivered fresh daily.

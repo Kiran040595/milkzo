@@ -110,7 +110,7 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOrderClick
                     Delivered Daily
                   </h3>
                   <p className="text-xs sm:text-sm text-blue-200/80 mt-2 leading-relaxed">
-                    Order before 11:00 PM tonight for guaranteed doorstep delivery by 7:00 AM tomorrow.
+                    Order before 11:00 PM tonight for guaranteed doorstep delivery by 8:00 AM tomorrow.
                   </p>
                 </div>
 

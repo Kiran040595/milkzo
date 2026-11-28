@@ -53,8 +53,8 @@ export const ProcessModal: React.FC<ProcessModalProps> = ({ isOpen, onClose }) =
     },
     {
       step: '06',
-      title: 'Direct to Your Doorstep by 7 AM',
-      desc: 'Our morning delivery partners drop fresh dairy packets silently into your doorstep delivery bag before 7:00 AM every morning.',
+      title: 'Direct to Your Doorstep by 8 AM',
+      desc: 'Our morning delivery partners drop fresh dairy packets silently into your doorstep delivery bag before 8:00 AM every morning.',
       highlight: 'Delivered in time for your morning tea & breakfast.',
     },
   ];
