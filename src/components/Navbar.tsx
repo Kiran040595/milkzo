@@ -26,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: 'Home' },
     { id: 'products', label: 'Products' },
     { id: 'trails-pack', label: 'Trails Pack', isSpecial: true },
+    { id: 'monthly-plan', label: 'Monthly Plan' },
     { id: 'process', label: 'Our Process' },
     { id: 'about', label: 'About' },
     { id: 'contact', label: 'Contact' },
@@ -70,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-9">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (

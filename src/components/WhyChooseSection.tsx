@@ -24,7 +24,7 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOrderClick
     },
     {
       icon: Home,
-      title: 'From Trusted Indian Farms',
+      title: 'From Trusted Farms',
       desc: 'Supporting our farmers.',
     },
   ];
@@ -68,14 +68,19 @@ export const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ onOrderClick
 
           {/* Middle Column: Pure Milk Splash Art */}
           <div className="lg:col-span-3 flex items-center justify-center py-2 sm:py-4">
-            <div className="relative w-full max-w-[200px] sm:max-w-[240px] aspect-square flex items-center justify-center">
-              <div className="absolute inset-0 bg-blue-100/40 rounded-full filter blur-xl scale-90" />
+            <div className="relative w-full max-w-[240px] sm:max-w-[270px] aspect-[4/5] rounded-3xl overflow-hidden shadow-xl shadow-blue-900/10 border border-blue-100/80 bg-gradient-to-b from-[#EBF5FF] to-white group">
               <img
-                src="/images/milk-splash.jpg"
-                alt="Pure Dairy Happier Families Milk Splash"
+                src="/images/milk-purity-splash.jpg"
+                alt="Pure Farm-Fresh Milk in Glass Bottle with Splash"
                 loading="lazy"
-                className="relative z-10 w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
+              <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0A1E3F]/75 via-[#0A1E3F]/30 to-transparent flex items-center justify-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[10px] font-extrabold text-[#0A1E3F] shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  100% Untoned &amp; Pure
+                </span>
+              </div>
             </div>
           </div>
 

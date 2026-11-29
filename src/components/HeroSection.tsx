@@ -32,9 +32,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
         <div className="hidden lg:grid lg:grid-cols-12 gap-6 sm:gap-8 items-center min-h-[480px] xl:min-h-[520px]">
           {/* Left Hero Content */}
           <div className="lg:col-span-6 xl:col-span-5 space-y-5 sm:space-y-6">
-            <div className="inline-block">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#0276FD] bg-blue-50/90 px-3 py-1 rounded-full border border-blue-100">
                 PURE DAIRY
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-tight text-white bg-gradient-to-r from-[#0A1E3F] to-[#0276FD] px-3.5 py-1 rounded-full shadow-md shadow-blue-900/15 border border-blue-400/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                Not Just Milk. <span className="text-amber-300 font-black tracking-wide">It&apos;s MILKZO.</span>
               </span>
             </div>
 
@@ -101,6 +105,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOrderClick }) => {
           <div className="space-y-3.5">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0276FD] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100 inline-block">
               PURE DAIRY
+            </span>
+            <span className="ml-1.5 inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-tight text-white bg-gradient-to-r from-[#0A1E3F] to-[#0276FD] px-3 py-1 rounded-full shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              Not Just Milk. <span className="text-amber-300 font-black">It&apos;s MILKZO.</span>
             </span>
 
             <div className="space-y-1">

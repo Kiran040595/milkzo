@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { StatsBar } from './components/StatsBar';
@@ -18,6 +18,8 @@ import { OrderModal } from './components/OrderModal';
 import { SearchModal } from './components/SearchModal';
 import { ProcessModal } from './components/ProcessModal';
 import { TrailsPackPage } from './pages/TrailsPackPage';
+import { TrailsPackSection } from './components/TrailsPackSection';
+import { MonthlyPlanSection } from './components/MonthlyPlanSection';
 import type { TrialOrderData } from './components/TrailsPackSection';
 import { products } from './data/mockData';
 import type { Product, CartItem } from './types';
@@ -71,22 +73,28 @@ export function App() {
     if (currentPage !== 'home') return;
 
     const handleScroll = () => {
-      const sections = ['home', 'products', 'process', 'about', 'contact'];
-      const scrollPosition = window.scrollY + 150;
+      const sections = ['home', 'products', 'trails-pack', 'monthly-plan', 'process', 'about', 'contact'];
+      const triggerOffset = 180;
 
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection('contact');
+        return;
+      }
+
+      let current = sections[0];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerOffset) {
+            current = section;
           }
         }
       }
+      setActiveSection(current);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [currentPage]);
@@ -233,6 +241,12 @@ export function App() {
             onSelectProduct={(p) => setSelectedProduct(p)}
             onAddToCart={handleQuickAdd}
           />
+
+          {/* Trails Pack Section (inline after Products) */}
+          <TrailsPackSection onBookTrial={handleBookTrial} />
+
+          {/* Monthly Plan & Subscription Process Section */}
+          <MonthlyPlanSection onStartSubscription={handleBookTrial} />
 
           {/* The MilkZo Promise Banner */}
           <PromiseBanner />

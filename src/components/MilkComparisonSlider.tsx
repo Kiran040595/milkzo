@@ -1,9 +1,11 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Sparkles, ShieldAlert, ShieldCheck, Droplets, Clock, Flame, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Sparkles, ShieldAlert, ShieldCheck, Droplets, Clock, Flame, ChevronLeft, ChevronRight, Info, FlaskConical } from 'lucide-react';
 
 export const MilkComparisonSlider: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(50); // percentage 0 - 100
   const [isDragging, setIsDragging] = useState(false);
+  const [hoveredMetric, setHoveredMetric] = useState<number | null>(null);
+  const [pinnedMetric, setPinnedMetric] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const handleMove = useCallback(
@@ -60,6 +62,12 @@ export const MilkComparisonSlider: React.FC = () => {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A1E3F] tracking-tight leading-tight">
             See What Goes Into Your Cup
           </h2>
+          <div className="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0A1E3F] via-[#0B2A5B] to-[#0276FD] text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-blue-900/15 border border-blue-400/30">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            <span>
+              Not Just Milk — <span className="text-amber-300 font-black tracking-wide">It&apos;s MILKZO.</span>
+            </span>
+          </div>
           <p className="mt-2 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed font-medium">
             Drag the interactive slider below to uncover the stark contrast between factory-processed supermarket milk and 100% farm-fresh MilkZo.
           </p>
@@ -265,43 +273,166 @@ export const MilkComparisonSlider: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Purity Metric Stats Comparison */}
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6 max-w-4xl mx-auto text-center">
-          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-blue-100 shadow-xs">
-            <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
-              Natural Milk Fat
-            </span>
-            <div className="mt-1 flex items-baseline justify-center gap-1.5">
-              <span className="text-base sm:text-xl font-black text-emerald-600">6.5%</span>
-              <span className="text-xs text-slate-400">vs</span>
-              <span className="text-xs sm:text-sm font-bold text-rose-500 line-through">3.0%</span>
-            </div>
-            <span className="block text-[10px] text-slate-500 mt-0.5">High natural malai</span>
-          </div>
+        {/* Bottom Purity Metric Stats Comparison with Hover/Tap Popups */}
+        <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-6 max-w-4xl mx-auto text-center">
+          {[
+            {
+              title: 'High Fat Values',
+              goodVal: '6.5%',
+              badVal: '3.0%',
+              strikeBad: true,
+              sublabel: 'Natural fat, never skimmed',
+              icon: Droplets,
+              themeColor: '#059669',
+              badge: '100% Untoned',
+              popupTitle: "Why We Don't Promise Fixed High Fat",
+              detail:
+                'Pure farm milk never has an artificially locked fat percentage. Natural fat varies gently with seasons, weather, and fresh green fodder. Unlike commercial brands that skim or standardize fat to a fixed label, we deliver 100% untoned milk—preserving every bit of its natural creaminess.',
+              chips: ['Never Skimmed', 'No Artificial Fat', 'Natural Cream Layer'],
+              metricLabel: 'Natural Fat Range',
+              heroMetric: '5.5% – 6.5%+',
+            },
+            {
+              title: 'Farm Chilling Speed',
+              goodVal: '< 2 Hrs',
+              badVal: '36+ Hrs',
+              strikeBad: false,
+              sublabel: 'Locks live bio-enzymes',
+              icon: Clock,
+              themeColor: '#0276FD',
+              badge: '4°C Cold Chain',
+              popupTitle: '2-Hour Rapid Farm Chilling',
+              detail:
+                'Warm raw milk loses nutritional quality within hours. By chilling milk to 4°C in under 2 hours—well inside the 4-hour golden window—we stop harmful bacteria while locking in beneficial good bacteria, live bio-enzymes, and natural vitamins.',
+              chips: ['Inside 4-Hr Window', 'Preserves Good Bacteria', 'No Spoilage'],
+              metricLabel: 'Chilling Temperature',
+              heroMetric: '4°C Instant',
+            },
+            {
+              title: 'Lab Tests Passed',
+              goodVal: '26 Checks',
+              badVal: 'Basic',
+              strikeBad: false,
+              sublabel: 'Zero chemical adulterants',
+              icon: FlaskConical,
+              themeColor: '#d97706',
+              badge: 'Lab Verified',
+              popupTitle: '26-Point Daily Purity Testing',
+              detail:
+                'Every single farm batch undergoes 26 strict quality checks before dispatch—screening for water dilution, urea, detergents, starch, formalin, hydrogen peroxide, antibiotics, and aflatoxins—ensuring only safe, unadulterated milk reaches your home.',
+              chips: ['Zero Adulterants', 'Antibiotic Free', 'Batch Verified'],
+              metricLabel: 'Adulteration Tolerance',
+              heroMetric: '0.00%',
+            },
+          ].map((metric, idx) => {
+            const MetricIcon = metric.icon;
+            const isOpen = hoveredMetric === idx || pinnedMetric === idx;
+            const alignClass =
+              idx === 0
+                ? 'left-0 sm:left-1/2 sm:-translate-x-1/2'
+                : idx === 2
+                ? 'right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2'
+                : 'left-1/2 -translate-x-1/2';
+            const arrowAlignClass =
+              idx === 0
+                ? 'left-8 sm:left-1/2 sm:-translate-x-1/2'
+                : idx === 2
+                ? 'right-8 sm:left-1/2 sm:right-auto sm:-translate-x-1/2'
+                : 'left-1/2 -translate-x-1/2';
 
-          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-blue-100 shadow-xs">
-            <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
-              Farm Chilling Speed
-            </span>
-            <div className="mt-1 flex items-baseline justify-center gap-1.5">
-              <span className="text-base sm:text-xl font-black text-emerald-600">&lt; 2 Hrs</span>
-              <span className="text-xs text-slate-400">vs</span>
-              <span className="text-xs sm:text-sm font-bold text-rose-500">36+ Hrs</span>
-            </div>
-            <span className="block text-[10px] text-slate-500 mt-0.5">Locks live bio-enzymes</span>
-          </div>
+            return (
+              <div
+                key={metric.title}
+                className="relative"
+                onMouseEnter={() => setHoveredMetric(idx)}
+                onMouseLeave={() => setHoveredMetric(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setPinnedMetric(pinnedMetric === idx ? null : idx)}
+                  className={`w-full text-center bg-white rounded-2xl p-3 sm:p-4 border transition-all duration-200 cursor-pointer ${
+                    isOpen
+                      ? 'border-[#0276FD] ring-2 ring-[#0276FD]/20 shadow-md -translate-y-0.5'
+                      : 'border-blue-100 shadow-xs hover:border-blue-200 hover:shadow-sm'
+                  }`}
+                >
+                  <div className="flex items-center justify-center gap-1">
+                    <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
+                      {metric.title}
+                    </span>
+                    <Info className="w-3 h-3 text-[#0276FD]/70 shrink-0 hidden sm:inline" />
+                  </div>
+                  <div className="mt-1 flex items-baseline justify-center gap-1.5 flex-wrap">
+                    <span className="text-base sm:text-xl font-black text-emerald-600">
+                      {metric.goodVal}
+                    </span>
+                    <span className="text-xs text-slate-400">vs</span>
+                    <span
+                      className={`text-xs sm:text-sm font-bold text-rose-500 ${
+                        metric.strikeBad ? 'line-through' : ''
+                      }`}
+                    >
+                      {metric.badVal}
+                    </span>
+                  </div>
+                  <span className="block text-[10px] text-slate-500 mt-0.5">{metric.sublabel}</span>
+                </button>
 
-          <div className="bg-white rounded-2xl p-3 sm:p-4 border border-blue-100 shadow-xs">
-            <span className="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
-              Lab Tests Passed
-            </span>
-            <div className="mt-1 flex items-baseline justify-center gap-1.5">
-              <span className="text-base sm:text-xl font-black text-emerald-600">26 Checks</span>
-              <span className="text-xs text-slate-400">vs</span>
-              <span className="text-xs sm:text-sm font-bold text-rose-500">Basic</span>
-            </div>
-            <span className="block text-[10px] text-slate-500 mt-0.5">Zero chemical adulterants</span>
-          </div>
+                {/* Dark Navy Hover / Tap Popover */}
+                <div
+                  className={`absolute bottom-full ${alignClass} mb-3 w-72 sm:w-80 p-4 bg-[#0A1E3F]/98 backdrop-blur-xl text-white rounded-2xl shadow-2xl shadow-blue-950/40 border border-blue-400/30 z-50 text-left pointer-events-none transition-all duration-250 ease-out ${
+                    isOpen
+                      ? 'opacity-100 visible -translate-y-1.5'
+                      : 'opacity-0 invisible translate-y-1'
+                  }`}
+                >
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: `${metric.themeColor}33` }}
+                      >
+                        <MetricIcon
+                          className="w-4 h-4 text-blue-300"
+                          strokeWidth={2.4}
+                        />
+                      </span>
+                      <span className="font-extrabold text-xs text-white tracking-tight leading-tight">
+                        {metric.popupTitle}
+                      </span>
+                    </div>
+                    <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0 ml-1.5">
+                      {metric.badge}
+                    </span>
+                  </div>
+
+                  <p className="text-[11px] leading-relaxed text-slate-200 font-normal mb-2.5">
+                    {metric.detail}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {metric.chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="text-[9px] font-semibold px-2 py-0.5 rounded-md bg-white/10 text-blue-200 border border-white/5"
+                      >
+                        ✓ {chip}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px] text-blue-300 font-medium">
+                    <span>{metric.metricLabel}</span>
+                    <span className="font-black text-white">{metric.heroMetric}</span>
+                  </div>
+
+                  <div
+                    className={`absolute top-full ${arrowAlignClass} border-4 border-transparent border-t-[#0A1E3F]`}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

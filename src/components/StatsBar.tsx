@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import {
   Users,
   Trees,
-  Star,
+  FlaskConical,
   Clock,
   ShieldCheck,
   Leaf,
@@ -65,10 +65,10 @@ export const StatsBar: React.FC = () => {
       bgGlow: 'group-hover/stat:bg-indigo-50',
     },
     {
-      icon: Star,
-      value: '4.9 / 5',
-      label: 'Customer Rating',
-      sublabel: 'Over 2,500+ authentic reviews',
+      icon: FlaskConical,
+      value: '26 Checks',
+      label: 'Daily Lab Tests',
+      sublabel: 'Zero chemical adulterants',
       accentColor: 'text-amber-500',
       bgGlow: 'group-hover/stat:bg-amber-50',
     },

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Plus, Star } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import type { Product } from '../types';
 
 interface ProductsSectionProps {
@@ -67,7 +67,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 {/* Product Image Container with Quick Add */}
                 <div
                   onClick={() => onSelectProduct(product)}
-                  className="relative w-full aspect-square bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 rounded-xl sm:rounded-2xl overflow-hidden mb-3 sm:mb-4 cursor-pointer flex items-center justify-center p-2.5 sm:p-4 group-hover:from-blue-50/50 group-hover:to-white transition-colors duration-500"
+                  className="relative w-full aspect-square bg-gradient-to-b from-[#F8FAFC] to-[#F1F5F9]/60 rounded-xl sm:rounded-2xl overflow-hidden mb-3 sm:mb-4 cursor-pointer flex items-center justify-center group-hover:from-blue-50/50 group-hover:to-white transition-colors duration-500"
                 >
                   {/* Floating Pill Badge */}
                   {badge && (
@@ -82,7 +82,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     src={product.image}
                     alt={product.name}
                     loading="lazy"
-                    className="w-full h-full object-contain drop-shadow-sm group-hover:scale-108 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                   />
 
                   {/* Quick Add overlay button */}
@@ -101,13 +101,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 {/* Product Info */}
                 <div className="flex-1 flex flex-col justify-between space-y-2.5">
                   <div>
-                    <div className="flex items-center gap-1 mb-1">
-                      <div className="flex items-center text-amber-400">
-                        <Star className="w-3 h-3 fill-amber-400" />
-                      </div>
-                      <span className="text-[10px] sm:text-xs font-bold text-slate-700">4.9</span>
-                      <span className="text-[10px] text-slate-400 hidden sm:inline">(500+ orders)</span>
-                    </div>
+                    <div className="flex items-center gap-1.5 mb-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /><span className="text-[10px] sm:text-xs font-bold text-emerald-700">26-Point Lab Tested</span></div>
 
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">
                       <h3

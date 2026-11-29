@@ -1,7 +1,21 @@
-import React from 'react';
-import { Smartphone, Truck, Percent, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Smartphone,
+  Truck,
+  Percent,
+  ShieldCheck,
+  PauseCircle,
+  PlayCircle,
+  Plus,
+  Minus,
+  CheckCircle2,
+  MapPin,
+} from 'lucide-react';
 
 export const AppDownloadSection: React.FC = () => {
+  const [isPaused, setIsPaused] = useState(false);
+  const [pouches, setPouches] = useState(2);
+
   const appFeatures = [
     {
       icon: Smartphone,
@@ -31,10 +45,10 @@ export const AppDownloadSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
           {/* Left Column: Heading & Store Badges */}
           <div className="lg:col-span-5 space-y-4 text-center lg:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-blue-200/80 shadow-2xs">
-              <span className="text-amber-500 font-bold text-xs">★ 4.8</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 border border-blue-200/80 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-[11px] font-bold text-[#0A1E3F]">
-                Rated on App Store & Play Store
+                Smart Morning Milk App • iOS &amp; Android
               </span>
             </div>
 
@@ -50,7 +64,6 @@ export const AppDownloadSection: React.FC = () => {
 
             {/* App Store & Google Play Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-              {/* App Store */}
               <a
                 href="#app-store"
                 className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-[#0A1E3F] hover:bg-[#0276FD] text-white rounded-2xl shadow-md transition-all duration-200 active:scale-95 group"
@@ -62,13 +75,10 @@ export const AppDownloadSection: React.FC = () => {
                   <span className="block text-[8px] uppercase tracking-wider text-blue-200 leading-none font-semibold">
                     Download on the
                   </span>
-                  <span className="block text-xs font-bold leading-tight">
-                    App Store
-                  </span>
+                  <span className="block text-xs font-bold leading-tight">App Store</span>
                 </div>
               </a>
 
-              {/* Google Play */}
               <a
                 href="#google-play"
                 className="inline-flex items-center gap-2.5 px-4 py-2.5 bg-[#0A1E3F] hover:bg-[#0276FD] text-white rounded-2xl shadow-md transition-all duration-200 active:scale-95 group"
@@ -80,25 +90,129 @@ export const AppDownloadSection: React.FC = () => {
                   <span className="block text-[8px] uppercase tracking-wider text-blue-200 leading-none font-semibold">
                     GET IT ON
                   </span>
-                  <span className="block text-xs font-bold leading-tight">
-                    Google Play
-                  </span>
+                  <span className="block text-xs font-bold leading-tight">Google Play</span>
                 </div>
               </a>
             </div>
           </div>
 
-          {/* Center Column: Phone Mockup Image */}
+          {/* Center Column: Interactive Live Phone UI Mockup */}
           <div className="lg:col-span-4 flex items-center justify-center relative">
-            <div className="relative w-52 sm:w-60 lg:w-68">
+            <div className="relative w-[256px] sm:w-[272px]">
               {/* Ambient blue glow behind phone */}
-              <div className="absolute inset-0 bg-[#0276FD]/20 rounded-full filter blur-2xl scale-95 pointer-events-none" />
-              <img
-                src="/images/app-phone.png"
-                alt="MilkZo Mobile App Mockup"
-                loading="lazy"
-                className="relative z-10 w-full h-auto object-contain drop-shadow-2xl hover:scale-103 transition-transform duration-500"
-              />
+              <div className="absolute -inset-4 bg-[#0276FD]/20 rounded-full filter blur-2xl pointer-events-none" />
+
+              {/* Sleek Phone Frame */}
+              <div className="relative z-10 rounded-[2.5rem] border-[6px] border-[#0A1E3F] bg-[#F8FAFC] shadow-2xl shadow-blue-950/25 overflow-hidden">
+                {/* Dynamic Island Notch */}
+                <div className="bg-white pt-2.5 pb-2 px-4 flex items-center justify-between border-b border-slate-100">
+                  <span className="text-[10px] font-bold text-[#0A1E3F]">7:45</span>
+                  <div className="w-16 h-4 rounded-full bg-[#0A1E3F]" />
+                  <span className="text-[9px] font-extrabold text-emerald-600">4°C</span>
+                </div>
+
+                {/* App Body */}
+                <div className="p-3.5 space-y-3">
+                  {/* Brand Row */}
+                  <div className="flex items-center justify-between">
+                    <img
+                      src="/images/logo.png"
+                      alt="MilkZo App"
+                      className="h-6 w-auto object-contain"
+                    />
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-extrabold ${
+                        isPaused
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-emerald-100 text-emerald-700'
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isPaused ? 'bg-amber-500' : 'bg-emerald-500 animate-pulse'
+                        }`}
+                      />
+                      {isPaused ? 'Paused' : 'Active'}
+                    </span>
+                  </div>
+
+                  {/* Next Delivery Card */}
+                  <div className="rounded-2xl bg-gradient-to-br from-[#0B2147] to-[#041024] p-3.5 text-white shadow-md">
+                    <div className="flex items-center justify-between text-[10px] text-blue-200 mb-1">
+                      <span>Tomorrow Morning</span>
+                      <span className="font-bold text-emerald-400">By 8:00 AM</span>
+                    </div>
+                    <p className="text-xs font-extrabold">
+                      Farm Fresh Milk ({pouches * 500} ml)
+                    </p>
+
+                    {/* Quantity Stepper */}
+                    <div className="mt-2.5 flex items-center justify-between bg-white/10 rounded-xl px-2.5 py-1.5">
+                      <span className="text-[10px] font-semibold text-blue-100">
+                        500 ml Pouches
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setPouches((p) => Math.max(1, p - 1))}
+                          aria-label="Decrease pouches"
+                          className="w-5 h-5 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <span className="text-xs font-black w-3 text-center">{pouches}</span>
+                        <button
+                          type="button"
+                          onClick={() => setPouches((p) => Math.min(6, p + 1))}
+                          aria-label="Increase pouches"
+                          className="w-5 h-5 rounded-full bg-[#0276FD] hover:bg-blue-500 flex items-center justify-center cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Live Tracking Pill */}
+                  <div className="rounded-xl bg-white p-2.5 border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
+                    <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#0276FD] flex items-center justify-center shrink-0">
+                      <MapPin className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-extrabold text-[#0A1E3F] leading-tight">
+                        Cold-Chain Chilled • 4°C
+                      </p>
+                      <p className="text-[9px] text-slate-500 truncate">
+                        Silent doorstep drop before 8 AM
+                      </p>
+                    </div>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  </div>
+
+                  {/* One-Tap Pause Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setIsPaused((v) => !v)}
+                    className={`w-full py-2 px-3 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      isPaused
+                        ? 'bg-emerald-500 hover:bg-emerald-600 text-white'
+                        : 'bg-blue-50 hover:bg-blue-100 text-[#0276FD] border border-blue-200/70'
+                    }`}
+                  >
+                    {isPaused ? (
+                      <>
+                        <PlayCircle className="w-3.5 h-3.5" />
+                        <span>Resume Morning Delivery</span>
+                      </>
+                    ) : (
+                      <>
+                        <PauseCircle className="w-3.5 h-3.5" />
+                        <span>Pause for Vacation (1-Tap)</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
